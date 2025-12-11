@@ -2,7 +2,10 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #030714;
+
+  --muted-foreground: #4C5667;
+  --border: #D1D5DB;
 }
 
 @theme inline {
@@ -12,15 +15,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.nav-item {
+  @apply text-xl text-(--muted-foreground) leading-none flex flex-col gap-[7px] items-center;
+}
+
+.nav-active {
+  @apply font-semibold text-foreground;
 }
